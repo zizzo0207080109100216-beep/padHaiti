@@ -1,0 +1,105 @@
+<div class="wrap">
+  <div class="card">
+    <header>
+      <h1>AED パッド配置パズル — 成人 & 小児モード</h1>
+      <div class="modes">
+        <button id="modeAdult" class="btn active">成人（左右）</button>
+        <button id="modeChild" class="btn">小児（胸 & 背中）</button>
+        <button id="modeWet" class="btn">水濡れ</button>
+        <button id="modeHairy" class="btn">胸毛</button>
+      </div>
+    </header>
+
+    <p class="label" id="instructionMessage">ヒント：患者の向きを必ず確認してください。画面上で表示される左右は「患者」視点です（患者の右＝画面右）。</p>
+
+    <div class="stage">
+      <div id="adultView">
+        <svg viewBox="0 0 200 400" id="adultSvg" aria-label="成人のシンプル人体">
+          <text x="10" y="14" font-size="10" fill="#374151">患者の頭が上 / 足が下（仰向け）</text>
+          <circle cx="100" cy="50" r="28" fill="#fff" stroke="#111" stroke-width="2" />
+          <rect x="72" y="80" width="56" height="150" rx="8" fill="#fff" stroke="#111" stroke-width="2" />
+          <line x1="42" y1="100" x2="72" y2="130" stroke="#111" stroke-width="4" />
+          <line x1="158" y1="100" x2="128" y2="130" stroke="#111" stroke-width="4" />
+          <line x1="92" y1="230" x2="72" y2="300" stroke="#111" stroke-width="4" />
+          <line x1="108" y1="230" x2="128" y2="300" stroke="#111" stroke-width="4" />
+          <rect id="adultZoneRightChest" class="zone" x="50" y="80" width="50" height="35" rx="4" data-pad="pad1"></rect>
+          <rect id="adultZoneLeftSide" class="zone" x="110" y="160" width="35" height="50" rx="4" data-pad="pad2"></rect>
+          <text x="140" y="95" font-size="9" fill="#065f46">患者 右胸</text>
+          <text x="10" y="190" font-size="9" fill="#065f46">患者 左わき腹</text>
+
+          <g id="wetOverlay" style="display:none;">
+            <circle cx="75" cy="95" r="15" fill="skyblue" opacity="0.6"/>
+            <path d="M70 105 Q75 110 80 105 T90 115 T100 105" stroke="blue" fill="transparent" stroke-width="1.5" />
+          </g>
+
+          <g id="hairyOverlay" style="display:none;">
+            <path d="M60 85 Q75 70 90 85 T105 100 T120 85" fill="none" stroke="brown" stroke-width="2" stroke-linecap="round"/>
+            <path d="M70 90 L75 95 M80 85 L85 90 M90 90 L95 95 M100 85 L105 90" stroke="brown" stroke-width="1" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <div id="childView" style="display:none">
+        <svg viewBox="0 0 400 300" id="childSvg" aria-label="小児の胸と背中ビュー">
+          <g transform="translate(40, 50)">
+            <circle cx="50" cy="20" r="20" fill="#fff" stroke="#111" stroke-width="1" />
+            <rect x="30" y="40" width="40" height="100" rx="6" fill="#ffe0d4" stroke="#111" stroke-width="1" />
+            <line x1="20" y1="50" x2="30" y2="70" stroke="#111" stroke-width="2" />
+            <line x1="80" y1="50" x2="90" y2="70" stroke="#111" stroke-width="2" />
+            <line x1="40" y1="140" x2="30" y2="180" stroke="#111" stroke-width="2" />
+            <line x1="60" y1="140" x2="70" y2="180" stroke="#111" stroke-width="2" />
+            <text x="0" y="-15" font-size="11" fill="#374151">胸（正面）</text>
+            <rect id="childFrontChestZone" class="zone" x="35" y="55" width="30" height="30" rx="4" data-pad="cpad1"></rect>
+          </g>
+
+          <g transform="translate(220, 50)">
+            <circle cx="50" cy="20" r="20" fill="#fff" stroke="#111" stroke-width="1" />
+            <rect x="30" y="40" width="40" height="100" rx="6" fill="#ffe0d4" stroke="#111" stroke-width="1" />
+            <line x1="20" y1="50" x2="30" y2="70" stroke="#111" stroke-width="2" />
+            <line x1="80" y1="50" x2="90" y2="70" stroke="#111" stroke-width="2" />
+            <line x1="40" y1="140" x2="30" y2="180" stroke="#111" stroke-width="2" />
+            <line x1="60" y1="140" x2="70" y2="180" stroke="#111" stroke-width="2" />
+            <text x="0" y="-15" font-size="11" fill="#374151">背中（背面）</text>
+            <rect id="childBackZone" class="zone" x="35" y="55" width="30" height="30" rx="4" data-pad="cpad2"></rect>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div style="flex:1">
+        <div class="label">ドラッグして正しいゾーンに置いてください（タッチ対応）</div>
+      </div>
+      <div class="pads-row" id="padsRow">
+        <div class="pad" id="pad1" data-type="adult" data-for="pad1">PAD 1</div>
+        <div class="pad" id="pad2" data-type="adult" data-for="pad2">PAD 2</div>
+        <div class="pad" id="cpad1" data-type="child" data-for="cpad1">CPAD 1</div>
+        <div class="pad" id="cpad2" data-type="child" data-for="cpad2">CPAD 2</div>
+      </div>
+      
+      <div class="tools-row" id="toolsRow">
+        <div class="tool" id="towel" data-mode-target="wet" style="display:none;">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+            <line x1="12" y1="5" x2="12" y2="14"></line>
+            <line x1="12" y1="18" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <div class="tool" id="razor" data-mode-target="hairy" style="display:none;">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="18" r="3"></circle>
+            <path d="M15 9l-4 4L2 9l4-4 9 4 4 4 4-4-4-4L15 9z"></path>
+            <path d="M18 10l-4 4-4-4"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="controls" style="margin-top:8px;">
+        <button class="btn" id="rotatePad">パッド回転（成人 & 小児）</button>
+      </div>
+    </div>
+
+    <div id="message"></div>
+    <div style="text-align:center;margin-top:10px"><button class="btn" id="resetAll">リセット</button></div>
+  </div>
+</div>
